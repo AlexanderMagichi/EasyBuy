@@ -23,6 +23,7 @@ import java.util.UUID;
  * Service responsible for handling like/dislike updates on product reviews.
  * It ensures proper validation, updates like/dislike counters, and returns the updated review DTO.
  */
+@Service
 @RequiredArgsConstructor
 public class ProductReviewLikesUpdater {
 

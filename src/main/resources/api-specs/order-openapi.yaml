@@ -6,6 +6,7 @@ info:
   version: "1.0.0"
   contact:
     name: "Iced Latte Support"
+   // TODO: delete mail
     email: "zufar.sunagatov@gmail.com"
     url: "https://github.com/Sunagatov/Iced-Latte"
   license:

@@ -46,7 +46,6 @@ public class MailConfig {
         props.put("mail.smtp.auth", smtpAuth);
         props.put("mail.smtp.starttls.enable", starttlsEnable);
 
-
         return mailSender;
     }
 }

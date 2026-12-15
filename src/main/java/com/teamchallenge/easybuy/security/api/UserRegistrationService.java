@@ -1,6 +1,4 @@
 package com.teamchallenge.easybuy.security.api;
-
-
 import com.teamchallenge.easybuy.openapi.dto.UserAuthenticationResponse;
 import com.teamchallenge.easybuy.openapi.dto.UserRegistrationRequest;
 import com.teamchallenge.easybuy.security.converter.RegistrationDtoConverter;
@@ -10,6 +8,7 @@ import com.teamchallenge.easybuy.user.entity.Authority;
 import com.teamchallenge.easybuy.user.entity.UserEntity;
 import com.teamchallenge.easybuy.user.entity.UserGrantedAuthority;
 import com.teamchallenge.easybuy.user.repository.UserRepository;
+import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -29,7 +28,11 @@ public class UserRegistrationService {
 
     @Transactional
     public UserAuthenticationResponse register(final UserRegistrationRequest userRegistrationRequest) {
-        String email = userRegistrationRequest.getEmail().toLowerCase(java.util.Locale.ROOT).trim();
+        String email = userRegistrationRequest.getEmail().toLowerCase(Locale.ROOT).trim();
+        if (userRepository.existsByEmail(email)) {
+            throw new UserRegistrationException("Email already registered.");
+        }
+
         String encryptedPassword = passwordEncoder.encode(userRegistrationRequest.getPassword());
         UserGrantedAuthority defaultUserGrantedAuthority = UserGrantedAuthority.builder()
                 .authority(Authority.valueOf(userRegistrationRequest.getRole()))
@@ -43,6 +46,7 @@ public class UserRegistrationService {
         newUserEntity.setAccountNonLocked(true);
         newUserEntity.setCredentialsNonExpired(true);
         newUserEntity.setEnabled(true);
+        newUserEntity.setEmailVerified(true);
 
         try {
             UserEntity userEntity = userRepository.saveAndFlush(newUserEntity);
@@ -54,7 +58,10 @@ public class UserRegistrationService {
             // amazonq-ignore-next-line
             return response;
         } catch (DataIntegrityViolationException e) {
-            throw new UserRegistrationException("Email already registered.", e);
+            if (userRepository.existsByEmail(email)) {
+                throw new UserRegistrationException("Email already registered.", e);
+            }
+            throw e;
         }
     }
 }

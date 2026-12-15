@@ -24,5 +24,13 @@ public interface RegistrationDtoConverter {
     @Mapping(target = "deletedAt", ignore = true)
     @Mapping(target = "deletedBy", ignore = true)
     @Mapping(target = "avatarUrl", ignore = true)
+    @Mapping(
+            target = "firstName",
+            expression = "java(userRegistrationRequest.getFirstName() != null && !userRegistrationRequest.getFirstName().isBlank() ? userRegistrationRequest.getFirstName().trim() : \"User\")"
+    )
+    @Mapping(
+            target = "lastName",
+            expression = "java(userRegistrationRequest.getLastName() != null && !userRegistrationRequest.getLastName().isBlank() ? userRegistrationRequest.getLastName().trim() : \"User\")"
+    )
     UserEntity toEntity(UserRegistrationRequest userRegistrationRequest);
 }

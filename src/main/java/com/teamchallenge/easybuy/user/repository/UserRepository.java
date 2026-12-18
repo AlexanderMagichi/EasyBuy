@@ -3,6 +3,7 @@ package com.teamchallenge.easybuy.user.repository;
 import com.teamchallenge.easybuy.user.entity.UserEntity;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -27,6 +28,7 @@ public interface UserRepository extends JpaRepository<UserEntity, UUID> {
      * @param email the email address of the user
      * @return an {@link Optional} containing the user entity if found, otherwise empty
      */
+    @EntityGraph(attributePaths = "authorities")
     Optional<UserEntity> findByEmail(String email);
 
     /**

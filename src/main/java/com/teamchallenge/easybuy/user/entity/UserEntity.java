@@ -55,7 +55,7 @@ public class UserEntity extends AuditableEntity implements UserDetails {
     private String stripeCustomerToken;
 
     @Builder.Default
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private Set<UserGrantedAuthority> authorities = new HashSet<>();
 
     @Column(name = "account_non_expired", nullable = false)

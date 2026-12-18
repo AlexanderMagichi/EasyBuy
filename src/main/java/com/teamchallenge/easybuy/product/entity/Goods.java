@@ -7,6 +7,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import lombok.*;
+import org.hibernate.annotations.BatchSize;
 import org.hibernate.annotations.SQLRestriction;
 
 import java.math.BigDecimal;
@@ -124,6 +125,7 @@ public class Goods {
      * Cascade operations are enabled. Orphan removal ensures deleted images are removed from DB.
      */
     @OneToMany(mappedBy = "goods", cascade = CascadeType.ALL, orphanRemoval = true)
+    @BatchSize(size = 50)
     @Builder.Default
     @Schema(description = "List of additional images for the product")
     private List<GoodsImage> additionalImages = new ArrayList<>();

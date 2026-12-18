@@ -26,11 +26,18 @@ public interface ShopRepository extends JpaRepository<Shop, UUID>, JpaSpecificat
     boolean existsByShopIdAndSeller_Id(UUID shopId, UUID sellerId);
 
     @Override
+    @EntityGraph(attributePaths = {"seller", "moderatedByUser", "shopContactInfo", "seoSettings",
+            "shopBillingInfo", "shopTaxInfo", "shopAnalytics"})
+    Page<Shop> findAll(Pageable pageable);
+
+    @Override
     @EntityGraph(attributePaths = {"seller", "moderatedByUser", "shopContactInfo", "seoSettings"})
     Page<Shop> findAll(Specification<Shop> spec, Pageable pageable);
 
 
     @Query("SELECT s FROM Shop s JOIN StoreMembership m ON s.shopId = m.storeId WHERE m.user.id = :userId")
+    @EntityGraph(attributePaths = {"seller", "moderatedByUser", "shopContactInfo", "seoSettings",
+            "shopBillingInfo", "shopTaxInfo", "shopAnalytics"})
     Page<Shop> findShopsByUserId(@Param("userId") UUID userId, Pageable pageable);
 
 }
